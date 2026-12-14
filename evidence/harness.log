@@ -1,0 +1,23 @@
+case=valid-create count=3 result=ACCEPT ticket-create tickets=[100, 101, 102]
+case=zero-count result=REJECT temINVALID_COUNT
+case=over-max-count count=251 max=250 result=REJECT temINVALID_COUNT
+case=threshold-exceeded existing=250 result=REJECT tecDIR_FULL
+case=insufficient-reserve result=REJECT tecINSUFFICIENT_RESERVE
+case=use-ticket seq=100 result=ACCEPT ticket-used
+case=reuse-ticket seq=100 result=REJECT tecNO_TICKET
+case=unknown-ticket result=REJECT tecNO_TICKET
+case=create-consuming-ticket-at-threshold result=ACCEPT ticket-create tickets=250
+case=shrunk-manifest missing=['report.md'] result=ABORT before-regeneration
+case=manifest-tamper recorded=0cda562cd41c55feb6ceef9f6c449c5436b82222d8721f94b895699ba7f396e7 actual=c8489e13f2811450a4f0133e935c46dcf1300ca8e6881506a01ca5264f1895b5 result=ABORT before-regeneration
+result case=create-consuming-ticket-at-threshold final=ACCEPT ticket-create expected=ACCEPT ticket-create
+result case=insufficient-reserve final=REJECT tecINSUFFICIENT_RESERVE expected=REJECT tecINSUFFICIENT_RESERVE
+result case=manifest-tamper final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=over-max-count final=REJECT temINVALID_COUNT expected=REJECT temINVALID_COUNT
+result case=reuse-ticket final=REJECT tecNO_TICKET expected=REJECT tecNO_TICKET
+result case=shrunk-manifest final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=threshold-exceeded final=REJECT tecDIR_FULL expected=REJECT tecDIR_FULL
+result case=unknown-ticket final=REJECT tecNO_TICKET expected=REJECT tecNO_TICKET
+result case=use-ticket final=ACCEPT ticket-used expected=ACCEPT ticket-used
+result case=valid-create final=ACCEPT ticket-create expected=ACCEPT ticket-create
+result case=zero-count final=REJECT temINVALID_COUNT expected=REJECT temINVALID_COUNT
+harness=PASS
